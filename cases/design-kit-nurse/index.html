@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>护理交接班 · 设计组件库｜从真实医院界面拆出来的规格</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:#fff;color:#1A1A1A;line-height:1.75;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:#4A90E2;text-decoration:none}
+
+:root{
+  --primary:#4A90E2;--primary-strong:#2E62B8;--primary-soft:#EBF4FF;
+  --primary-tint:#F6FAFF;--primary-line:#D6E9FF;
+  --text-1:#1A1A1A;--text-2:#666666;--text-3:#999999;
+  --raised:#FAFAFA;--sunken:#F5F5F5;--border:#E6E6E6;--border-strong:#CCCCCC;
+  --critical:#FF3B30;--critical-soft:#FFF0EF;--warning:#FF9500;--warning-deep:#FB7F0C;
+  --warning-soft:#FFFBF0;--success:#43A047;--success-soft:#F0F9F1;
+  --shadow-card:0 1px 2px rgba(0,0,0,.04);
+}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:60;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;font-size:14px;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid #e6e6e6}
+.nav-l,.nav-r{display:flex;align-items:center;gap:20px}
+.nav-logo{width:26px;height:26px;border-radius:6px;object-fit:cover;display:block}
+.nav-name{font-weight:600}
+.nav-sep{color:#ddd}
+.nav-t{color:#8a8a8a}
+.nav a{color:#5a5a5a}
+
+/* hero */
+.hero{padding:72px 32px 40px;border-bottom:1px solid #EFEFEF}
+.hero-in{max-width:1080px;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:#9A9A9A;text-transform:uppercase;margin-bottom:20px}
+h1{font-size:44px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--primary)}
+.hero-sub{margin-top:22px;font-size:16px;color:#555;max-width:760px;line-height:1.9}
+
+/* body */
+main{max-width:1080px;margin:0 auto;padding:0 32px 100px}
+section.blk{padding:56px 0;border-bottom:1px solid #F2F2F2}
+h2{font-size:21px;font-weight:600;margin-bottom:4px}
+.h2en{font-size:11px;color:var(--text-3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:28px}
+h3{font-size:14px;font-weight:600;margin:34px 0 14px;color:#555}
+
+/* 色板 */
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.sw .c{border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.sw .chip{height:58px}
+.sw .meta{padding:9px 10px}
+.sw .nm{font-size:11px;color:var(--text-3)}
+.sw .hx{font-size:12px;font-weight:500;margin-top:3px;font-variant-numeric:tabular-nums}
+
+/* 字阶 */
+.type-row{display:flex;align-items:baseline;gap:24px;padding:10px 0;border-bottom:1px solid #F4F4F4}
+.type-row .lab{width:160px;font-size:11px;color:var(--text-3);flex:none}
+
+/* 间距 */
+.space-row{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.space-row .box{background:var(--primary-soft);height:12px;border-radius:2px;flex:none}
+.space-row .lab{font-size:11px;color:var(--text-3);width:26px;flex:none}
+.space-row .px{font-size:10px;color:#B5B5B5}
+
+/* 组件 */
+.demo{background:var(--raised);border-radius:8px;padding:26px}
+.demo-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.btn{height:32px;padding:0 14px;border-radius:4px;font-size:14px;font-weight:500;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.primary-hover{background:var(--primary-strong);color:#fff}
+.btn.secondary{background:#fff;border-color:var(--border);color:var(--text-1)}
+.btn.ghost{background:var(--primary-tint);border-color:var(--primary-line);color:var(--primary-strong)}
+.btn.disabled{background:#E6E6E6;color:#999}
+.tag{height:22px;padding:0 8px;border-radius:4px;font-size:12px;display:inline-flex;align-items:center}
+.tag.info{background:var(--primary-tint);color:var(--primary-strong)}
+.tag.critical{background:var(--critical-soft);color:var(--critical)}
+.tag.warning{background:var(--warning-soft);color:var(--warning-deep)}
+.tag.success{background:var(--success-soft);color:var(--success)}
+.row-demo{background:#fff;border-radius:6px;box-shadow:var(--shadow-card);overflow:hidden;margin-top:2px}
+.prow{display:grid;grid-template-columns:16px 44px 72px 88px 1fr;gap:12px;align-items:center;height:56px;padding:0 16px;border-bottom:1px solid var(--border);font-size:13px}
+.prow:last-child{border-bottom:0}
+.prow .ck{width:16px;height:16px;border:1px solid var(--border-strong);border-radius:2px}
+.prow .bed{font-size:12px;color:var(--text-3)}
+.prow .nm{font-weight:600;font-size:14px}
+.prow .ga{font-size:12px;color:var(--text-2)}
+.prow .tags{display:flex;gap:6px;justify-self:start}
+.prow.crit{box-shadow:inset 2px 0 0 var(--critical)}
+.risk{display:flex;align-items:center;height:32px;font-size:14px;gap:12px}
+.risk .n{flex:1;color:var(--text-2)}
+.risk .v{width:46px;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:28px;height:40px;align-items:center;border-bottom:1px solid var(--border)}
+.tabs .t{font-size:14px;color:var(--text-2)}
+.tabs .t.on{color:var(--text-1);height:40px;display:flex;align-items:center;box-shadow:inset 0 -2px 0 var(--primary)}
+.tabs .t i{font-style:normal;font-size:12px;color:var(--text-3);margin-left:3px}
+.alert{height:36px;display:flex;align-items:center;gap:8px;background:var(--critical-soft);border-left:2px solid var(--critical);padding:0 12px;font-size:14px;color:var(--critical);border-radius:2px}
+.stat{background:var(--sunken);border-radius:6px;padding:16px 20px}
+.stat .l{font-size:12px;color:var(--text-3)}
+.stat .v{font-size:22px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.stat.hl{background:var(--primary-soft)}
+.stat.hl .v{color:var(--primary-strong)}
+.sign{flex:1}
+.sign .l{font-size:11px;color:var(--text-3);letter-spacing:.08em}
+.sign .nm{font-size:15px;font-weight:600;border-bottom:1px solid var(--border-strong);padding:6px 0 5px}
+.empty{text-align:center;padding:48px 0;font-size:14px;color:var(--text-3)}
+.spec{font-size:11px;color:var(--text-3);margin-top:10px}
+
+/* 说明段 */
+.note{background:var(--primary-tint);border-left:2px solid var(--primary-line);padding:18px 20px;font-size:14px;color:#3B4A5A;line-height:1.9;border-radius:2px;margin-top:26px}
+
+/* 尾 */
+.end{padding:64px 0 0}
+.end-title{font-size:26px;font-weight:600;line-height:1.5;max-width:700px}
+.end-links{display:flex;gap:28px;margin-top:28px;font-size:14px}
+.end-links a{border-bottom:1px solid var(--primary-line);padding-bottom:3px}
+.foot{margin-top:64px;padding-top:22px;border-top:1px solid var(--border);font-size:11px;color:var(--text-3);line-height:1.9}
+
+@media(max-width:820px){
+  .sw{grid-template-columns:repeat(3,1fr)}
+  h1{font-size:32px}
+  .type-row .lab{width:120px}
+  .demo{padding:18px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav-l" href="../../product-line-ind-02.html" style="text-decoration:none;color:inherit">
+    <img class="nav-logo" src="../nurse-handover/assets/nav-logo.png" alt="">
+    <span class="nav-name">梁亚敏</span>
+    <span class="nav-sep">/</span>
+    <span class="nav-t">设计组件库</span>
+  </a>
+  <div class="nav-r">
+    <a href="../../product-line-ind-02.html">作品集</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">护理交接班 ／ Design System · 2026</div>
+    <h1>护理交接班 · <em>设计组件库</em></h1>
+    <p class="hero-sub">这些值不是设计稿上画的。它们是一家医院真实的交接班界面里，跑了六年之后还在用的颜色、字号、行高和圆角。拆出来、定死、写成变量，才能被复用，也才能交给别人接着做。</p>
+  </div>
+</div>
+
+<main>
+
+<!-- 颜色 -->
+<section class="blk">
+  <h2>颜色</h2>
+  <p class="h2en">Color</p>
+  <div class="sw">
+    <div class="c"><div class="chip" style="background:#4A90E2"></div><div class="meta"><div class="nm">brand / primary</div><div class="hx">#4A90E2</div></div></div>
+    <div class="c"><div class="chip" style="background:#2E62B8"></div><div class="meta"><div class="nm">brand / strong</div><div class="hx">#2E62B8</div></div></div>
+    <div class="c"><div class="chip" style="background:#F6FAFF;border-bottom:1px solid #F0F4F8"></div><div class="meta"><div class="nm">brand / tint</div><div class="hx">#F6FAFF</div></div></div>
+    <div class="c"><div class="chip" style="background:#1A1A1A"></div><div class="meta"><div class="nm">text / primary</div><div class="hx">#1A1A1A</div></div></div>
+    <div class="c"><div class="chip" style="background:#666666"></div><div class="meta"><div class="nm">text / secondary</div><div class="hx">#666666</div></div></div>
+    <div class="c"><div class="chip" style="background:#999999"></div><div class="meta"><div class="nm">text / tertiary</div><div class="hx">#999999</div></div></div>
+  </div>
+  <div style="height:12px"></div>
+  <div class="sw">
+    <div class="c"><div class="chip" style="background:#FF3B30"></div><div class="meta"><div class="nm">status / critical</div><div class="hx">#FF3B30</div></div></div>
+    <div class="c"><div class="chip" style="background:#FFF0EF"></div><div class="meta"><div class="nm">critical / soft</div><div class="hx">#FFF0EF</div></div></div>
+    <div class="c"><div class="chip" style="background:#FF9500"></div><div class="meta"><div class="nm">status / warning</div><div class="hx">#FF9500</div></div></div>
+    <div class="c"><div class="chip" style="background:#FFFBF0"></div><div class="meta"><div class="nm">warning / soft</div><div class="hx">#FFFBF0</div></div></div>
+    <div class="c"><div class="chip" style="background:#43A047"></div><div class="meta"><div class="nm">status / success</div><div class="hx">#43A047</div></div></div>
+    <div class="c"><div class="chip" style="background:#E6E6E6"></div><div class="meta"><div class="nm">border / default</div><div class="hx">#E6E6E6</div></div></div>
+  </div>
+  <p class="note">只有四类颜色在这套界面里承担含义：蓝是"可以点的"，红是"要立刻看的"，橙是"要留意的"，绿是"已经完成了"。颜色不装饰，只分级。</p>
+</section>
+
+<!-- 文字 -->
+<section class="blk">
+  <h2>文字</h2>
+  <p class="h2en">Typography</p>
+  <div class="type-row"><span class="lab">title / lg · 22 / 600</span><span style="font-size:22px;font-weight:600">交接班使用统计</span></div>
+  <div class="type-row"><span class="lab">title / md · 16 / 600</span><span style="font-size:16px;font-weight:600">风险评估</span></div>
+  <div class="type-row"><span class="lab">body / base · 14 / 400</span><span style="font-size:14px">病危。血钾 5.5、肌酐 380，CRRT 持续，交班前复查。</span></div>
+  <div class="type-row"><span class="lab">body / xs · 12 / 400</span><span style="font-size:12px;color:#999">呼吸科病区 4 · 新班次-4 · 18:00–23:59 · 在册 11 人</span></div>
+  <p class="spec">中文 PingFang SC ／ 数字 Inter，等宽数字 ／ 正文行高 1.6 ｜ 全界面只有四个字号：22 / 16 / 14 / 12</p>
+</section>
+
+<!-- 间距 -->
+<section class="blk">
+  <h2>间距与圆角</h2>
+  <p class="h2en">Spacing &amp; Radius</p>
+  <div class="space-row"><span class="lab">4</span><div class="box" style="width:16px"></div><span class="px">4px</span></div>
+  <div class="space-row"><span class="lab">8</span><div class="box" style="width:32px"></div><span class="px">8px</span></div>
+  <div class="space-row"><span class="lab">12</span><div class="box" style="width:48px"></div><span class="px">12px</span></div>
+  <div class="space-row"><span class="lab">16</span><div class="box" style="width:64px"></div><span class="px">16px</span></div>
+  <div class="space-row"><span class="lab">24</span><div class="box" style="width:96px"></div><span class="px">24px</span></div>
+  <div class="space-row"><span class="lab">32</span><div class="box" style="width:128px"></div><span class="px">32px</span></div>
+  <p class="spec">圆角只有四档：2（内衬）／4（控件）／6（卡片）／8（面板） ｜ 阴影只有两档：0 1 2 4%、0 4 12 8%</p>
+  <p class="note">这张界面的密度很高：一屏要装下 11 个患者、6 项评分、4 根管路和两条危急值。所以间距只取 4 的倍数，没有 10、14 这种"看着舒服"的数。规矩定死了，才不会在加第三个字段的时候崩掉。</p>
+</section>
+
+<!-- 组件 -->
+<section class="blk">
+  <h2>组件</h2>
+  <p class="h2en">Components</p>
+
+  <h3>按钮 · Button</h3>
+  <div class="demo">
+    <div class="demo-row" style="margin-bottom:0">
+      <button class="btn primary">查 询</button>
+      <button class="btn primary-hover">一键生成</button>
+      <button class="btn secondary">重 置</button>
+      <button class="btn ghost">重新生成</button>
+      <button class="btn disabled">生成交接记录</button>
+    </div>
+    <p class="spec">H 32 ／ 圆角 4 ／ 内边距 14 ／ 14px medium ｜ 五种状态：Primary · Hover · Secondary · Ghost · Disabled</p>
+  </div>
+
+  <h3>标签 · Tag</h3>
+  <div class="demo">
+    <div class="demo-row" style="margin-bottom:0">
+      <span class="tag info">新入</span>
+      <span class="tag info">转出</span>
+      <span class="tag critical">病危</span>
+      <span class="tag critical">危急值</span>
+      <span class="tag warning">病重</span>
+      <span class="tag success">出院</span>
+    </div>
+    <p class="spec">H 22 ／ 圆角 4 ／ 内边距 8 ／ 12px ｜ 四色：Info · Critical · Warning · Success</p>
+  </div>
+
+  <h3>患者行 · Patient Row</h3>
+  <div class="row-demo">
+    <div class="prow crit">
+      <span class="ck"></span><span class="bed">1床</span><span class="nm">徐××</span>
+      <span class="ga">男 · 76 岁</span>
+      <span class="tags"><span class="tag critical">病危</span><span class="tag critical">危急值</span></span>
+    </div>
+    <div class="prow">
+      <span class="ck"></span><span class="bed">7床</span><span class="nm">王××</span>
+      <span class="ga">男 · 52 岁</span>
+      <span class="tags"><span class="tag info">术后</span></span>
+    </div>
+    <div class="prow">
+      <span class="ck"></span><span class="bed">4床</span><span class="nm">陈××</span>
+      <span class="ga">男 · 58 岁</span>
+      <span class="tags"><span class="tag info">新入</span><span class="tag critical">危急值</span></span>
+    </div>
+  </div>
+  <p class="spec">H 56 ／ 内边距 16 ／ 分隔线 1px #E6E6E6 ｜ 变体：Default · Critical（左侧 2px 红条）· Selected</p>
+
+  <h3>风险评分行 · Risk Row</h3>
+  <div class="demo">
+    <div class="risk"><span class="n">跌倒风险（Morse）</span><span class="v">30分</span><span class="tag warning">高危</span></div>
+    <div class="risk"><span class="n">压力性损伤风险（Braden）</span><span class="v">12分</span><span class="tag critical">极高危</span></div>
+    <div class="risk"><span class="n">VTE 风险评估</span><span class="v">6分</span><span class="tag warning">高危</span></div>
+    <div class="risk"><span class="n">营养风险（NRS-2002）</span><span class="v">5分</span><span class="tag critical">高风险</span></div>
+    <div class="risk"><span class="n">自理能力（Barthel）</span><span class="v">0分</span><span class="tag warning">完全依赖</span></div>
+    <div class="risk"><span class="n">MEWS 评分</span><span class="v">9分</span><span class="tag warning">高危</span></div>
+    <p class="spec">H 32 ／ 名称 14px 次级 ｜ 分值 46px 定宽右对齐 ｜ 分级标签紧随</p>
+  </div>
+
+  <h3>标签页 · Tab Bar</h3>
+  <div class="tabs">
+    <span class="t on">全部<i>(11)</i></span>
+    <span class="t">新入<i>(2)</i></span>
+    <span class="t">转出<i>(1)</i></span>
+    <span class="t">手术<i>(2)</i></span>
+    <span class="t">病危<i>(2)</i></span>
+  </div>
+  <p class="spec">H 40 ／ 间距 28 ／ 选中态 2px 主色下划线</p>
+
+  <h3>危急提示 · Alert</h3>
+  <div class="demo">
+    <div class="alert">血钾 5.5 mmol/L，肌酐 380 μmol/L —— 危急值</div>
+    <p class="spec">H 36 ／ 左 2px 危险色 ／ 底色 #FFF0EF ／ 14px</p>
+  </div>
+
+  <h3>统计卡 · Stat Card</h3>
+  <div class="demo">
+    <div class="demo-row" style="margin-bottom:0">
+      <div class="stat" style="width:190px"><div class="l">总记录数</div><div class="v">18</div></div>
+      <div class="stat" style="width:190px"><div class="l">被编辑数</div><div class="v">10</div></div>
+      <div class="stat hl" style="width:190px"><div class="l">编辑率</div><div class="v">55.6%</div></div>
+    </div>
+    <p class="spec">内边距 16 ／ 20 ／ 标签 12px 弱色 ｜ 数值 22px ｜ Highlight 变体用主色浅底</p>
+  </div>
+
+  <h3>签名位 · Signature</h3>
+  <div class="demo">
+    <div class="demo-row" style="gap:44px;margin-bottom:0">
+      <div class="sign"><div class="l">交班护士</div><div class="nm">王××</div></div>
+      <div class="sign"><div class="l">接班护士</div><div class="nm">张××</div></div>
+    </div>
+    <p class="spec">标签 11px ／ 字距 0.08em ｜ 名字 15px semibold ｜ 下划线 1px #CCCCCC</p>
+  </div>
+
+  <h3>空态 · Empty</h3>
+  <div class="demo">
+    <div class="empty">这个班次还没有生成交接记录。</div>
+    <p class="spec">垂直内边距 48 ／ 14px 弱色 ／ 不用插画</p>
+  </div>
+
+  <p class="note">组件只有十一个。够用，是因为这个模块只干一件事：把八小时里发生的事，排成一张能签字的纸。多一个组件，就多一处要维护的样子。</p>
+</section>
+
+<!-- 尾 -->
+<section class="end">
+  <div class="end-title">这套值是从一个真实的交接班界面里量出来的，不是凭空定的稿子。</div>
+  <div class="end-links">
+    <a href="../nurse-handover/index.html">看这套界面长什么样 →</a>
+    <a href="../voice-record/index.html">另一个系统：AI 语音病历 →</a>
+    <a href="../../product-line-ind-02.html">回作品集 →</a>
+  </div>
+  <div class="foot">
+    来源：护理交接班真实界面取样 ｜ 患者与医护姓名已脱敏<br>
+    变量命名 color/brand/primary · text/body/base · Component/Variant/State<br>
+    12 年 ToB 界面设计，其中 6 年医疗信息化
+  </div>
+</section>
+
+</main>
+
+</body>
+</html>

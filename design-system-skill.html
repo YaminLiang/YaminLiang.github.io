@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计系统 · 双端 Skill</title>
+  <link rel="stylesheet" href="css/slide.css?v=1111a" />
+  <link rel="stylesheet" href="css/page-shell.css?v=1111f" />
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="slide slide--inner" id="slide" data-node-id="4888:38095">
+      <header class="header">
+        <div class="identity">
+          <img class="avatar" src="assets/cat-avatar.png" width="56" height="56" alt="" />
+          <span class="name">梁亚敏</span>
+        </div>
+        <nav class="nav" aria-label="作品集导航">
+          <a class="nav-item" href="index.html">首页</a>
+          <a class="nav-item" href="product-line.html">产品线</a>
+          <a class="nav-item is-active" href="design-system.html">设计系统</a>
+          <a class="nav-item" href="about.html">关于我</a>
+        </nav>
+      </header>
+
+      <div class="page-body">
+        <aside class="side-nav" aria-label="设计系统侧栏">
+          <a class="side-link" href="design-system.html">
+            <span class="side-ico side-ico--home" aria-hidden="true"></span>
+            <span class="label">首页</span>
+          </a>
+
+          <div class="side-group-title" role="presentation">
+            <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span class="label">真源</span>
+          </div>
+          <div class="side-children">
+            <a class="side-leaf" href="design-system-source.html">Token 基石</a>
+            <a class="side-leaf side-leaf--long" href="design-system-libraries.html">Figma 规范库＋核心界面</a>
+            <a class="side-leaf" href="design-system-cursor-lib.html">Cursor 规范＋业务线</a>
+          </div>
+
+          <div class="side-group-title is-current" role="presentation">
+            <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span class="label">机制</span>
+          </div>
+          <div class="side-children">
+            <a class="side-leaf is-active" href="design-system-skill.html">双端 Skill</a>
+            <a class="side-leaf" href="design-system-mechanism.html">提示语手册</a>
+          </div>
+
+          <a class="side-link side-link--craft side-link--divider" href="design-system-craft.html">
+            <span class="side-ico side-ico--craft" aria-hidden="true"></span>
+            <span class="label">落地：通用模型 VS 设计系统</span>
+          </a>
+        </aside>
+
+        <main class="page-main page-main--ds">
+          <article class="ds-panel ds-panel--skill">
+            <header class="skill-head">
+              <h1 class="skill-title">Skill 库：让 Figma 与 Cursor 按同一套规范出界面</h1>
+              <p class="skill-lead">设计系统是真源。Skill 是从真源编译出来、给 AI 工具执行的说明书。通用模板只管“能不能出”；这套 Skill 库管的是“像不像你家的”。</p>
+            </header>
+
+            <div class="skill-body">
+              <div class="skill-copy">
+                <section class="skill-block">
+                  <h2 class="skill-block__title">要解决什么？</h2>
+                  <p class="skill-block__text">AI 出稿变便宜之后，设计端和工程端容易各用各的提示词，结果对不齐；或大家都用公共模板，页面越出越像别人。Skill 库把“该遵守什么”写成两边都能加载的同一份规则，而不是再发明一套审美。</p>
+                </section>
+                <section class="skill-block">
+                  <h2 class="skill-block__title">库里有什么？</h2>
+                  <p class="skill-block__text">
+                    <strong>L1 基础</strong>定颜色、字体、间距、圆角与控件最小状态；
+                    <strong>L2 布局</strong>定管理台分区（顶栏、侧栏、页头、内容区等槽位）；
+                    <strong>场景 Skill</strong>按需覆盖导航、表格、表单等——只处理本场景，基础与布局仍回指上层。调用顺序一般是：基础 → 布局 → 场景。
+                  </p>
+                </section>
+                <section class="skill-block">
+                  <h2 class="skill-block__title">双端怎么守</h2>
+                  <p class="skill-block__text">数值与语义以设计系统 Token 为准；Skill 与之同步后，分别挂进 Figma Skills 与 Cursor Skills。截图只作上下文，表里的色值与规则优先。Figma 侧重静态结构与 Auto Layout，Cursor 侧重可交付页面与交互——工具分工，真源不跟工具走。</p>
+                </section>
+                <section class="skill-block">
+                  <h2 class="skill-block__title">诚实边界</h2>
+                  <p class="skill-block__text">Skill 保证基线与结构可验收，不替代业务判断和创新。它防的是“能出但不可信”；过关的是不跑偏，不是自动出杰作。与提示语手册一起，构成可复制的机制，而不是灵感库。</p>
+                </section>
+              </div>
+
+              <article class="demo-card skill-visual-card" aria-label="Skill 文件库分层示意">
+                <div class="skill-visual">
+                  <img
+                    class="board-img"
+                    src="assets/page18/skill-library-board.jpg?v=1110a"
+                    width="1976"
+                    height="1420"
+                    alt="Skill 文件库分层：Foundation、Layout 与场景示意"
+                  />
+                </div>
+              </article>
+            </div>
+          </article>
+        </main>
+      </div>
+    </div>
+  </div>
+  <script src="js/fit-slide.js"></script>
+  <script src="js/img-lightbox.js?v=1111f"></script>
+</body>
+</html>

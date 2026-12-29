@@ -1,0 +1,423 @@
+/* 作品集 PPT 页：设计标尺 1920×1080 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #f0f0f0;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: #1a1a1a;
+}
+
+/* 窄于 1366 时允许横向滚动，整页不再继续缩小 */
+body.is-scroll-x {
+  overflow-x: auto;
+}
+
+.stage {
+  margin: 24px auto 48px;
+  overflow: visible;
+  position: relative;
+}
+
+.slide {
+  width: 1920px;
+  height: 1080px;
+  background: #fff;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: top left;
+  padding: 64px 96px 80px;
+  overflow: visible;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: relative;
+  z-index: 2;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 32px;
+  object-fit: cover;
+  display: block;
+}
+
+.name {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.nav {
+  display: flex;
+  gap: 48px;
+  align-items: center;
+}
+
+.nav-item {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #666;
+  text-decoration: none;
+  padding: 4px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-item:hover {
+  color: #1a1a1a;
+  background: #f5f5f5;
+}
+
+.nav-item:active {
+  background: #ebebeb;
+}
+
+.nav-item:focus-visible {
+  outline: 2px solid #4a90e2;
+  outline-offset: 2px;
+}
+
+.nav-item.is-active {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.nav-item.is-active:hover {
+  background: #333;
+  color: #fff;
+}
+
+.diagram {
+  position: relative;
+  width: 1728px;
+  height: 524px;
+  overflow: visible;
+  background: #fff;
+  z-index: 1;
+}
+
+.abs {
+  position: absolute;
+}
+
+/* 定位槽：宽高比与源图一致；图只等比缩放，绝不拉扁 */
+.slot {
+  overflow: visible;
+  pointer-events: none;
+}
+
+.slot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.rocket {
+  left: 660px;
+  top: 123px;
+  width: 362px; /* 源 724×540 */
+}
+
+.lines {
+  left: 219px;
+  top: 142px;
+  width: 1190px;
+  height: 289px;
+  pointer-events: none;
+  object-fit: contain;
+  overflow: visible;
+}
+
+.layers {
+  left: -18px;
+  top: 125px;
+  width: 193px; /* 源 386×662 → 高约 331 */
+}
+
+.wireflow {
+  left: 216px;
+  top: 82px;
+  width: 137px; /* 源 274×258 */
+}
+
+.hifi {
+  left: 243px;
+  top: 361px;
+  width: 190px; /* 源 380×294 */
+}
+
+.person {
+  left: 1260px;
+  top: 83px;
+  width: 153px; /* 源 306×264 */
+}
+
+.handbook {
+  left: 1277px;
+  top: 386px;
+  width: 139px; /* 源 278×212 */
+}
+
+.ds-ui {
+  left: 1434px;
+  top: 168px;
+  width: 294px; /* 源 588×518 */
+}
+
+.node {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #bfbfbf;
+  box-shadow: 0 0 0 4px rgba(191, 191, 191, 0.25);
+  pointer-events: none;
+}
+
+.n1 { left: 1248px; top: 424.5px; }
+.n2 { left: 1412px; top: 285.5px; }
+.n3 { left: 1233px; top: 148.5px; }
+.n4 { left: 442px; top: 402.5px; background: #8c8c8c; }
+.n5 { left: 202px; top: 285.5px; }
+.n6 { left: 374px; top: 135.5px; }
+.n7 { left: 684px; top: 285.5px; }
+.n8 { left: 1016px; top: 284.5px; }
+
+.label-sm {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #1a1a1a;
+}
+
+.title-md {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #262626;
+  white-space: nowrap;
+}
+
+.t-wire { left: 391px; top: 119px; }
+.t-product { left: 434px; top: 232px; }
+.t-ds { left: 1123px; top: 232px; }
+.t-qc { left: 1376px; top: 105px; }
+.t-prompt { left: 1297px; top: 497px; }
+.t-hifi {
+  left: 456px;
+  top: 383px;
+  line-height: 1.55;
+}
+
+.desc-left,
+.desc-right,
+.desc-center {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+  color: #666;
+  white-space: nowrap;
+}
+
+.desc-left {
+  left: 213px;
+  top: 255px;
+  line-height: 36px;
+}
+
+.desc-right {
+  left: 1179px;
+  top: 308px;
+  line-height: 28px;
+}
+
+.desc-center {
+  left: 50%;
+  top: 403px;
+  transform: translateX(-50%);
+  text-align: center;
+  line-height: 36px;
+  width: 300px;
+  white-space: normal;
+}
+
+.desc-left p,
+.desc-right p,
+.desc-center p,
+.t-hifi p {
+  margin: 0;
+}
+
+/* AI + 协作：同一行基线对齐，避免“AI”掉下去 */
+.title-ai-collab {
+  left: 50%;
+  top: 331px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+  color: #262626;
+}
+
+.title-ai {
+  font-family: Raleway, "PingFang SC", sans-serif;
+  font-size: 60px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.title-collab {
+  font-size: 48px;
+  font-weight: 400;
+  letter-spacing: 7.68px;
+  line-height: 1;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding-top: 40px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.greeting {
+  margin: 0;
+  width: 100%;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #262626;
+}
+
+.headline {
+  margin: 0;
+  width: 100%;
+  font-size: 72px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #1a1a1a;
+}
+
+.actions {
+  display: flex;
+  gap: 40px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 320px;
+  height: 68px;
+  border-radius: 16px;
+  font-size: 24px;
+  text-decoration: none;
+  line-height: 36px;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    filter 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #4a90e2;
+  outline-offset: 3px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-ghost {
+  background: #fff;
+  border: 2px solid #e6e6e6;
+  color: #262626;
+  font-weight: 400;
+  box-shadow: none;
+}
+
+.btn-ghost:hover {
+  /* 比默认灰略深，不要黑 */
+  border-color: #c8c8c8;
+  background: #fafafa;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.btn-ghost:active {
+  border-color: #bdbdbd;
+  background: #f5f5f5;
+  box-shadow: none;
+}
+
+/* 绿色主按钮：无描边，避免顶上一道深绿线 */
+.btn-primary {
+  /* 与 ghost 同高：用透明描边占位，颜色贴齐渐变顶色，避免顶上一道深绿线 */
+  border: 2px solid #7bce7e;
+  color: #fff;
+  font-weight: 600;
+  background: linear-gradient(180deg, #7bce7e 0%, #43a047 100%);
+  box-shadow: 0 2px 8px rgba(67, 160, 71, 0.22);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 6px 16px rgba(67, 160, 71, 0.32);
+}
+
+.btn-primary:active {
+  filter: brightness(0.98);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.12),
+    0 1px 4px rgba(67, 160, 71, 0.2);
+}
+
+.footnote {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: #666;
+  white-space: nowrap;
+  z-index: 2;
+}

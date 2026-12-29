@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计系统 · 落地</title>
+  <link rel="stylesheet" href="css/slide.css?v=1111a" />
+  <link rel="stylesheet" href="css/page-shell.css?v=1111f" />
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="slide slide--inner" id="slide" data-node-id="ds-craft">
+      <header class="header">
+        <div class="identity">
+          <img class="avatar" src="assets/cat-avatar.png" width="56" height="56" alt="" />
+          <span class="name">梁亚敏</span>
+        </div>
+        <nav class="nav" aria-label="作品集导航">
+          <a class="nav-item" href="index.html">首页</a>
+          <a class="nav-item" href="product-line.html">产品线</a>
+          <a class="nav-item is-active" href="design-system.html">设计系统</a>
+          <a class="nav-item" href="about.html">关于我</a>
+        </nav>
+      </header>
+
+      <div class="page-body">
+        <aside class="side-nav" aria-label="设计系统侧栏">
+          <a class="side-link" href="design-system.html">
+            <span class="side-ico side-ico--home" aria-hidden="true"></span>
+            <span class="label">首页</span>
+          </a>
+
+          <div class="side-group-title" role="presentation">
+            <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span class="label">真源</span>
+          </div>
+          <div class="side-children">
+            <a class="side-leaf" href="design-system-source.html">Token 基石</a>
+            <a class="side-leaf side-leaf--long" href="design-system-libraries.html">Figma 规范库＋核心界面</a>
+            <a class="side-leaf" href="design-system-cursor-lib.html">Cursor 规范＋业务线</a>
+          </div>
+
+          <div class="side-group-title" role="presentation">
+            <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span class="label">机制</span>
+          </div>
+          <div class="side-children">
+            <a class="side-leaf" href="design-system-skill.html">双端 Skill</a>
+            <a class="side-leaf" href="design-system-mechanism.html">提示语手册</a>
+          </div>
+
+          <a class="side-link side-link--craft side-link--divider is-active" href="design-system-craft.html">
+            <span class="side-ico side-ico--craft" aria-hidden="true"></span>
+            <span class="label">落地：通用模型 VS 设计系统</span>
+          </a>
+
+        </aside>
+
+        <main class="page-main page-main--ds">
+          <article class="ds-panel ds-panel--craft">
+            <header class="ds-detail-head ds-detail-head--craft">
+              <h1 class="ds-detail-title">通用模型 VS 设计系统</h1>
+              <p class="ds-detail-lead">真源＋机制合在一起之后，才能看见什么问题被稳定解决了。案例取自医疗信息产品“RCM 收入周期管理”：左侧是产品经理用通用模型生成的界面，右侧是设计系统约束下生成的界面。拖动中间滑杆对比。</p>
+            </header>
+
+            <div
+              class="compare-slider"
+              id="compare-slider"
+              data-position="50"
+              role="group"
+              aria-label="通用模型与设计系统界面对比"
+            >
+              <div class="compare-slider__frame">
+                <div class="compare-slider__layer compare-slider__layer--after">
+                  <img
+                    class="compare-slider__img"
+                    src="assets/page15/rcm-after.jpg?v=1104b"
+                    alt="设计系统生成的 RCM 界面"
+                    width="1680"
+                    height="800"
+                  />
+                  <span class="compare-slider__badge compare-slider__badge--after">设计系统</span>
+                </div>
+                <div class="compare-slider__layer compare-slider__layer--before" id="compare-before">
+                  <img
+                    class="compare-slider__img"
+                    src="assets/page15/rcm-before.jpg?v=1107f"
+                    alt="通用模型生成的 RCM 界面"
+                    width="1680"
+                    height="800"
+                  />
+                  <span class="compare-slider__badge compare-slider__badge--before">通用模型</span>
+                </div>
+                <div class="compare-slider__divider" id="compare-divider" aria-hidden="true">
+                  <button
+                    type="button"
+                    class="compare-slider__handle"
+                    id="compare-handle"
+                    aria-label="拖动对比"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="50"
+                    role="slider"
+                  >
+                    <svg class="compare-slider__arrows" viewBox="0 0 32 32" aria-hidden="true">
+                      <path d="M12.5 10.5L6.5 16l6 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M19.5 10.5L25.5 16l-6 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </main>
+      </div>
+    </div>
+  </div>
+  <script src="js/fit-slide.js"></script>
+  <script src="js/compare-slider.js"></script>
+</body>
+</html>
